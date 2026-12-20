@@ -8,6 +8,8 @@ tags: [news, osiris, horus, service-status]
 ---
 {% include JB/setup %}
 
+**Update, December 2026:** the move is now planned for January 2027, from about 12 January; see [the move notice]({% post_url 2026-12-20-um-hardware-move-january-2027 %}).
+
 OSiRIS storage and HORUS computing did not end on 31 August 2026 as we announced last year. Both services are running and will continue on a **best-effort basis through February 2027**.
 
 <!--excerpt-->

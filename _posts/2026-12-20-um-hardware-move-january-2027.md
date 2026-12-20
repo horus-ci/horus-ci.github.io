@@ -12,12 +12,15 @@ On or about **Tuesday 12 January 2027** we will shut down the University of Mich
 
 <!--excerpt-->
 
+*Updated 20 December 2026: HORUS now keeps running at MSU and WSU during the move; only the UM compute nodes stop.*
+
 **What to expect**
 
-- **HORUS computing stops for about two days, at all sites.** The Slurm scheduler runs at UM, so the MSU and WSU compute nodes stop too. In the days before the shutdown, jobs that could not finish in time will wait in the queue instead of starting. You will not be able to run jobs while HORUS is down. Jobs still queued when it comes back will start then.
+- **HORUS keeps running at MSU and WSU.** Since 20 December the Slurm scheduler also runs at MSU and WSU, so only the four UM compute nodes are off during the move. All partitions stay open: `lc` and `lm` lose a third of their nodes and `lg` is not affected, so queues may be longer than usual. Scheduling pauses for a few minutes when the scheduler hands over at the start and at the end of the move; running jobs are not affected. In the days before the shutdown, jobs that could not finish in time will not start on the UM nodes.
+- **Job history** (`sacct` and `sreport`) is unavailable while UM is away, because the accounting database stays at UM. It catches up when UM is back.
 - **OSiRIS storage should stay available.** Your data has copies at MSU and WSU, so CephFS and S3 keep working while the UM equipment is away, though they may be slower than usual.
 - **UM endpoints are unavailable during the move:**
-  - The UM S3 endpoint `rgw-um.osris.org` and the UM transfer host `um-xfer01.osris.org`. Use the MSU or WSU endpoints instead (`rgw-msu.osris.org`, `rgw-wsu.osris.org`, `msu-xfer01.osris.org` or `wsu-xfer01.osris.org`).
+  - The UM S3 endpoint `rgw-um.osris.org` and the UM transfer and login host `um-xfer01.osris.org`. Use the MSU or WSU endpoints instead (`rgw-msu.osris.org`, `rgw-wsu.osris.org`, `msu-xfer01.osris.org` or `wsu-xfer01.osris.org`).
   - If you use `rgw.osris.org`, some connections may fail while UM is away; the MSU and WSU names above are not affected.
   - The UM Globus endpoints.
 - **Other short interruptions are possible** while we restart the equipment and check it in its new location.
@@ -26,7 +29,7 @@ We will post the exact dates here once they are confirmed, and again when the mo
 
 **What to do**
 
-- Plan long HORUS jobs so they finish before the shutdown, or submit them after the move.
+- You can keep submitting HORUS jobs during the move: log in to `msu-xfer01.osris.org` or `wsu-xfer01.osris.org`, or use Open OnDemand, instead of `um-xfer01.osris.org`.
 - If you use the UM S3 or transfer endpoints, switch to the MSU or WSU ones for the move.
 - As always with best-effort service, keep your own copy of any data you can't afford to lose.
 
